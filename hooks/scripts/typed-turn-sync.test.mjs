@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { describe, it } from 'node:test'
+import { after, describe, it } from 'node:test'
 import {
   finishIdleRequests,
   recordConnectTurnBaseline,
@@ -34,8 +34,21 @@ const DELIVERY_A = '2000000a-0000-4000-8000-00000000000a'
 const HOOK_TYPED = '0000000d-0000-4000-8000-00000000000d'
 const CONV = 'conv-da03801e'
 
+// Every fake home this file creates is removed once its tests finish, pass or fail. Each run
+// makes over a hundred of these, and left behind they filled the machine's temporary space.
+const createdHomes = []
+after(() => {
+  for (const home of createdHomes.splice(0)) fs.rmSync(home, { recursive: true, force: true })
+})
+
+function makeTempHome(prefix) {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), prefix))
+  createdHomes.push(home)
+  return home
+}
+
 function makeEnv() {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'devspec-typed-sync-'))
+  const home = makeTempHome('devspec-typed-sync-')
   const dir = path.join(home, '.devspec', 'remote-control', 'connections')
   fs.mkdirSync(dir, { recursive: true })
   const transcriptPath = path.join(home, `${CONV}.jsonl`)
@@ -6377,7 +6390,7 @@ describe('typed-turn-sync (item da03801e)', () => {
     const CMD_BOB = '22222222-2222-4222-8222-2222222222b4'
 
     const setupHookEnv = () => {
-      const home = fs.mkdtempSync(path.join(os.tmpdir(), 'devspec-hook-wake-'))
+      const home = makeTempHome('devspec-hook-wake-')
       const dir = path.join(home, '.devspec', 'remote-control', 'connections')
       fs.mkdirSync(dir, { recursive: true })
       const transcriptDir = path.join(home, '.cursor', 'projects', 'demo', 'agent-transcripts', CONV)
