@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.5
+
+- **Dependency updates follow DevSpec's current rules.** When your agent handles a dependency update, such as a Dependabot or Renovate pull request, it now follows the dependency rules DevSpec serves rather than an older summary of them kept in the plugin, so it keeps up when those rules change.
+- Start a new `cursor-agent` session to pick this up.
+
 ## 0.34.4
 
 - **A check-in that DevSpec could not actually complete is retried, not trusted.** When DevSpec answers "nothing new" but could not read the room to be sure (it now says so), the agent treats that like a failed check-in and tries again after its short back-off, so a message waiting for it is not left until the next routine check 45 seconds later. Older DevSpec servers that do not report this are treated exactly as before.
