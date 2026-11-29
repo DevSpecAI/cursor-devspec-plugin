@@ -23,7 +23,7 @@ Cursor's global MCP registration cannot safely carry a per-conversation capabili
 
 ### Commit provenance
 
-Search/reuse/create and claim the smallest covering item early because claims coordinate work and expose conflicts. Reviewing a Dependabot or Renovate update? `devspec__record_dependency_review` records the review on its pull request; its description says when such an update needs no task, and what to read and run first. A missing claim never blocks edits, shell execution, tests, builds, worktrees, delegation, or post-implementation follow-through. The current authority and fail-open behavior live in the served contract's `commit_provenance_contract`; do not replace it with a local mutation classifier.
+Search/reuse/create and claim the smallest covering item early because claims coordinate work and expose conflicts. Handling a dependency update? Follow `core.handle-dependency-updates` and `dependency_contract` in `devspec://product/implementation-contract`, and act on what `devspec__record_dependency_review` and the other tools you call return. A missing claim never blocks edits, shell execution, tests, builds, worktrees, delegation, or post-implementation follow-through. The current authority and fail-open behavior live in the served contract's `commit_provenance_contract`; do not replace it with a local mutation classifier.
 
 Cursor's hooks provide capability-honest assistance only where the host exposes enough structure:
 
