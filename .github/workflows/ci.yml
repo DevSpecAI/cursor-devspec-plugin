@@ -3,6 +3,7 @@ name: Cursor plugin checks
 on:
   pull_request:
     branches: [staging, main]
+  merge_group:
   push:
     branches: [staging, main]
   workflow_dispatch:
